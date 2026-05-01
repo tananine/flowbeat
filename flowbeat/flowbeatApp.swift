@@ -1,17 +1,13 @@
-//
-//  flowbeatApp.swift
-//  flowbeat
-//
-//  Created by Jel on 18/4/2569 BE.
-//
-
 import SwiftUI
 
 @main
 struct flowbeatApp: App {
+    @StateObject private var audioManager = AudioManager()
+    
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("Binaural Player", systemImage: audioManager.isPlaying ? "pause.fill" : "play.fill") {
+            ContentView(audioManager: audioManager)
         }
+        .menuBarExtraStyle(.window)
     }
 }
